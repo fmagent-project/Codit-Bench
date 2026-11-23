@@ -1,0 +1,9 @@
+.venv/
+.cache/
+.repos/
+.env
+__pycache__/
+*.py[cod]
+*.log
+cases/
+/result.jsonl

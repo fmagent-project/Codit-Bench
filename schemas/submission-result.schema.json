@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BR-bench submitted candidate report",
+  "type": "object",
+  "required": [
+    "repo",
+    "bug_issue",
+    "result"
+  ],
+  "properties": {
+    "repo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]+/(?!\\.{1,2}$)[A-Za-z0-9_.-]+$"
+    },
+    "bug_issue": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "result": {
+      "$ref": "candidate-result.schema.json"
+    }
+  },
+  "additionalProperties": false
+}
