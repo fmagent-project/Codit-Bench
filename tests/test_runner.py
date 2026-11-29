@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import yaml
 
-from brbench import runner as mini_swe_agent
+from cabench import runner as mini_swe_agent
 
 
 class MiniSweAgentTests(unittest.TestCase):
@@ -39,7 +39,7 @@ class MiniSweAgentTests(unittest.TestCase):
             "        if fullname == 'CoReAgent' or fullname.startswith('CoReAgent.'):\n"
             "            raise ImportError('CoReAgent must not be imported')\n"
             "sys.meta_path.insert(0, BlockCore())\n"
-            "from brbench import runner as mini_swe_agent\n"
+            "from cabench import runner as mini_swe_agent\n"
             "assert mini_swe_agent.output_model_name('provider/test') == 'test'\n"
         )
         result = subprocess.run(

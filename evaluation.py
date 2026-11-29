@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run BR-bench on local case inputs using mini-swe-agent."""
+"""Run CA-Bench on local case inputs using mini-swe-agent."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
-from brbench import runner
+from cabench import runner
 
 
 ROOT = Path(__file__).resolve().parent
@@ -26,7 +26,7 @@ def ensure_mini_submodule() -> Path:
     if not (ROOT / ".git").exists():
         raise RuntimeError(
             "mini-swe-agent submodule is not initialized; "
-            "clone BR-bench with --recurse-submodules"
+            "clone CA-Bench with --recurse-submodules"
         )
     completed = subprocess.run(
         ["git", "submodule", "update", "--init", "--recursive", "mini-swe-agent"],

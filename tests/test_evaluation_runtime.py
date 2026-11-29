@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from brbench import evaluation_runtime as runtime
+from cabench import evaluation_runtime as runtime
 
 
 class EvaluationRuntimeTests(unittest.TestCase):

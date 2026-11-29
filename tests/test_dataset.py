@@ -6,8 +6,8 @@ from unittest.mock import patch
 
 import httpx
 
-from brbench.dataset import download_dataset, materialize_dataset
-from brbench.runner import build_task
+from cabench.dataset import download_dataset, materialize_dataset
+from cabench.runner import build_task
 
 
 class DatasetTests(unittest.TestCase):
@@ -115,20 +115,20 @@ class DatasetTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = self.write_jsonl(root, [self.record()])
-            with patch("brbench.dataset.hf_hub_download", return_value=str(source)) as download:
+            with patch("cabench.dataset.hf_hub_download", return_value=str(source)) as download:
                 self.assertEqual(download_dataset(
-                    "FM-Agent/BR-bench", root / "cases", filename="data/test.jsonl", revision="v1",
+                    "FM-Agent/CA-Bench", root / "cases", filename="data/test.jsonl", revision="v1",
                 ), 1)
             download.assert_called_once_with(
-                repo_id="FM-Agent/BR-bench", repo_type="dataset", filename="data/test.jsonl", revision="v1",
+                repo_id="FM-Agent/CA-Bench", repo_type="dataset", filename="data/test.jsonl", revision="v1",
             )
 
     def test_download_failure_identifies_dataset_and_keeps_destination_untouched(self):
         with tempfile.TemporaryDirectory() as directory:
             cases = Path(directory) / "cases"
-            with patch("brbench.dataset.hf_hub_download", side_effect=httpx.ConnectError("offline")):
-                with self.assertRaisesRegex(RuntimeError, "FM-Agent/BR-bench"):
-                    download_dataset("FM-Agent/BR-bench", cases)
+            with patch("cabench.dataset.hf_hub_download", side_effect=httpx.ConnectError("offline")):
+                with self.assertRaisesRegex(RuntimeError, "FM-Agent/CA-Bench"):
+                    download_dataset("FM-Agent/CA-Bench", cases)
             self.assertFalse(cases.exists())
 
 

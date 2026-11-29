@@ -1,34 +1,35 @@
-# BR-bench: Benchmarking Large Language Models for Bug Finding
+# CA-Bench — Can Large Language Models Find Bugs in Code Auditing?
 
-**Can LLMs find bugs through static analysis without a bug report?**
+The Code Audit Benchmark (CA-Bench) evaluates whether LLMs can find unknown bugs
+in real software projects through static code auditing. Each task provides a buggy
+code snapshot, a bounded function-level call graph, and a behavioral specification
+that describes expected behavior and supplies relevant domain knowledge.
 
-BR-bench (BugReason-Bench) evaluates static bug finding in real software projects.
-Each task provides a buggy codebase, a function-level call graph defining the
-analysis scope, and a specification of the expected behavior. The model inspects
-the source code and reports faulty functions with an explanation of the bug's
-trigger conditions and root cause.
+**516 tasks · 39 repositories**
 
-**517 tasks · 39 repositories · 8 programming languages**
+The paper evaluates 11 models on all 516 tasks. Pass rates range from 12.02%
+to 48.06%.
 
-[Dataset on Hugging Face](https://huggingface.co/datasets/FM-Agent/BR-bench)
-
-This repository runs the benchmark with [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent)
-and packages predictions for scoring against hidden ground truth.
+This repository runs the benchmark with a modified mini-swe-agent and packages
+predictions for scoring against hidden ground truth. The public dataset is hosted
+under the `FM-Agent/CA-Bench` identifier.
+[Dataset on Hugging Face](https://huggingface.co/datasets/FM-Agent/CA-Bench) ·
+[mini-swe-agent upstream](https://github.com/SWE-agent/mini-swe-agent)
 
 ## Dataset
 
-The tasks come from real bugs in projects such as Django, DuckDB, SymPy,
-Matplotlib, Kubernetes, and Redis. They cover Python, Go, C++, C, TypeScript,
-Java, Rust, and JavaScript, with bugs involving logic, interfaces, resources,
-checks, concurrency, performance, support, and security.
+The dataset includes 307 tasks from SWE-bench Verified, 82 from SWE-Bench Pro,
+and 127 from recent issues in other popular repositories. Projects include
+Django, DuckDB, SymPy, Matplotlib, Kubernetes, and Redis. Languages include
+Python, Go, C++, C, TypeScript, Java, and Rust.
 
-Every task asks the model to identify directly faulty functions within the supplied
-call graph and explain why the code violates the specification. The model may
-read surrounding source for context. Analysis is static and read-only: running
-code or tests, modifying source, accessing the network, and consulting bug reports,
-fixes, or Git history are prohibited by the evaluation protocol.
+An automated pipeline analyzes resolved GitHub issues and linked pull requests,
+builds bounded call graphs, generates behavioral specifications, and grades each
+bug for difficulty and criticality. Each task is assigned one of eight categories
+covering logic, interfaces, resources, checks, concurrency, performance, support,
+and security.
 
-The public dataset contains six fields:
+The public dataset contains six fields.
 
 | Field | Content |
 | --- | --- |
@@ -36,13 +37,26 @@ The public dataset contains six fields:
 | `buggy_commit` | Commit containing the bug |
 | `bug_issue` | Source issue or report number |
 | `solve_pr` | Fixing pull request number |
-| `call_graph` | Function nodes and their call relationships |
-| `graph_spec` | Expected behavior of the scoped code |
+| `call_graph` | Function nodes and caller-to-callee edges with callsites |
+| `graph_spec` | Expected behavior of the scoped code and relevant domain knowledge |
 
-The model's task prompt contains `call_graph` and `graph_spec`, alongside access
-to the buggy source code. Issue and PR numbers are provenance metadata and are
-not included in the task prompt. Ground-truth bug descriptions and faulty-function
-labels are withheld for scoring.
+The runner gives the model the buggy source snapshot, `call_graph`, and
+`graph_spec`. Issue and PR numbers serve as provenance metadata. Hidden ground
+truth records the directly faulty functions, trigger conditions, faulty operation,
+and root cause for scoring.
+
+## Audit protocol
+
+All models use the same prompts, tools, output format, and 50-step budget. The
+model reads every function in the call graph and may inspect surrounding code
+for context. The protocol permits read-only file inspection and code search, and
+prohibits executing code or tests, modifying source, accessing the network or Git
+history, and consulting the target issue or fix.
+
+Each prediction lists the directly faulty functions (`bug_func`) within the
+supplied graph and describes the trigger conditions, faulty operation, and root
+cause (`bug_desc`). The report may contain multiple predictions. An empty `bugs`
+list records a no-report outcome. [Report schema](schemas/candidate-result.schema.json)
 
 ## Run the benchmark
 
@@ -62,7 +76,7 @@ uv sync --locked
 uv run python download_dataset.py cases
 ```
 
-This downloads the 517 tasks from `FM-Agent/BR-bench` into `cases/`.
+This downloads the 516 tasks from `FM-Agent/CA-Bench` into `cases/`.
 To use a specific dataset version, add `--revision COMMIT_OR_TAG`.
 When switching dataset versions, use a new cases directory to keep each run's
 inputs and results together. Downloads reject conflicting inputs or local cases
@@ -70,9 +84,9 @@ absent from the selected dataset.
 
 ### 3. Configure your model
 
-Edit [bugfind.yaml](bugfind.yaml): set `model.model_name` and the provider, API
-base URL, and API key under `model.model_kwargs`. Keep the supplied task prompts
-and **50-step budget** unchanged for comparable runs.
+Set `model.model_name` and configure the provider, API base URL, and API key under
+`model.model_kwargs`. Use the supplied prompts and 50-step budget for comparable
+runs. [Model configuration](bugfind.yaml)
 
 ### 4. Run evaluation
 
@@ -96,18 +110,29 @@ each model or repeated run. All options are listed by `evaluation.py --help`.
 
 ## Submit predictions
 
-Package one run into a single submission file:
+Package one run into a single submission file.
 
 ```bash
 uv run python pack_results.py cases --output-dir run1 --output result.jsonl
 ```
 
-Submit `result.jsonl` for scoring. It contains each case's identifier and predicted
-bug list; logs and trajectories are not included. The script prints how many
-reports it packed. Missing reports are omitted, so check that it includes all
-**517 tasks** for a full benchmark run.
+Submit `result.jsonl` for scoring. Each row contains `repo`, `bug_issue`, and
+`result`. The script prints the number of reports it packed. Check for 516 reports
+for a full run, including any reports with an empty `bugs` list.
 
-A task passes when at least one prediction identifies the target bug's directly
-faulty functions and correctly explains its root cause. Pass rate is the fraction
-of tasks that pass. Official scoring uses hidden ground truth and is performed
-separately; the commands in this repository generate and package predictions.
+## Scoring
+
+Under the paper's protocol, a task passes when at least one prediction satisfies both
+checks against the hidden ground truth.
+
+- **Function match.** The predicted set of directly faulty functions exactly
+  matches the ground-truth set.
+- **Semantic match.** At least two of three independent LLM judges agree that
+  the same prediction matches the trigger conditions, faulty operation, and root
+  cause.
+
+A nonempty list with zero passing predictions is a mismatch. An empty prediction
+list is a no-report. **Pass rate** is the number of passing tasks divided by the
+number of evaluated tasks. **Precision** is the number of passing tasks divided
+by the total number of reported bugs. Scoring is performed separately using
+hidden ground truth.

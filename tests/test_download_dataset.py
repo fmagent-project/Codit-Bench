@@ -23,7 +23,7 @@ class DownloadDatasetCliTests(unittest.TestCase):
                         str(destination), *arguments,
                     ]), 0)
                 download.assert_called_once_with(
-                    "FM-Agent/BR-bench", destination.resolve(), filename=filename, revision=revision,
+                    "FM-Agent/CA-Bench", destination.resolve(), filename=filename, revision=revision,
                 )
                 self.assertIn("500", output.getvalue())
 

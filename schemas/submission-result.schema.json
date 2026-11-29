@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "BR-bench submitted candidate report",
+  "title": "CA-Bench submitted candidate report",
   "type": "object",
   "required": [
     "repo",
