@@ -1,8 +1,8 @@
-# CA-Bench — Can Large Language Models Find Bugs in Code Auditing?
+# Codit-Bench — Can Large Language Models Find Bugs in Code Auditing?
 
-[CA-Bench Website](https://fm-agent.ai/ca_bench) · [Dataset on Hugging Face](https://huggingface.co/datasets/FM-Agent/CA-Bench)
+[Codit-Bench Website](https://fm-agent.ai/codit_bench) · [Dataset on Hugging Face](https://huggingface.co/datasets/FM-Agent/Codit-Bench)
 
-The Code Audit Benchmark (CA-Bench) contains **516 tasks** that evaluate whether
+The Code Audit Benchmark (Codit-Bench) contains **516 tasks** that evaluate whether
 LLMs can find unknown bugs through static code auditing.
 
 ## Task and evaluation
@@ -49,8 +49,8 @@ ripgrep (`rg`)** on Linux or macOS.
 ### 1. Install
 
 ```bash
-git clone --recurse-submodules https://github.com/fmagent-project/CA-Bench.git
-cd CA-Bench
+git clone --recurse-submodules https://github.com/fmagent-project/Codit-Bench.git
+cd Codit-Bench
 uv sync --locked
 ```
 
@@ -60,7 +60,7 @@ uv sync --locked
 uv run python download_dataset.py cases
 ```
 
-This downloads the 516 tasks from `FM-Agent/CA-Bench` into `cases/`.
+This downloads the 516 tasks from `FM-Agent/Codit-Bench` into `cases/`.
 To use a specific dataset version, add `--revision COMMIT_OR_TAG`.
 When switching dataset versions, use a new cases directory to keep each run's
 inputs and results together. Downloads reject conflicting inputs or local cases

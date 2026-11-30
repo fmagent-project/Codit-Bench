@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download CA-Bench inputs from Hugging Face into a local case directory."""
+"""Download Codit-Bench inputs from Hugging Face into a local case directory."""
 
 from __future__ import annotations
 
@@ -7,14 +7,14 @@ import argparse
 import sys
 from pathlib import Path
 
-from cabench.dataset import download_dataset
+from codit_bench.dataset import download_dataset
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cases_dir", type=Path)
     parser.add_argument(
-        "--dataset", default="FM-Agent/CA-Bench",
+        "--dataset", default="FM-Agent/Codit-Bench",
         help="Hugging Face dataset repo ID (default: %(default)s)",
     )
     parser.add_argument("--filename", default="data/test.jsonl")

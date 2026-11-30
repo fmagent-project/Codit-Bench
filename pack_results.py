@@ -10,7 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from cabench import evaluation_runtime as runtime
+from codit_bench import evaluation_runtime as runtime
 
 
 def pack_results(cases_dir: Path, run_dir: Path, output: Path) -> int:

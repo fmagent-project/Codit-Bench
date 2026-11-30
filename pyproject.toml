@@ -1,7 +1,7 @@
 [project]
-name = "ca-bench"
+name = "codit-bench"
 version = "0.1.0"
-description = "CA-Bench bug-finding evaluation with mini-swe-agent"
+description = "Codit-Bench bug-finding evaluation with mini-swe-agent"
 requires-python = ">=3.11"
 dependencies = [
     "huggingface-hub",

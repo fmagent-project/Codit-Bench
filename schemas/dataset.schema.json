@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "CA-Bench Hugging Face input-only dataset record",
+  "title": "Codit-Bench Hugging Face input-only dataset record",
   "type": "object",
   "required": [
     "repo",
