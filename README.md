@@ -61,10 +61,7 @@ uv run python download_dataset.py cases
 ```
 
 This downloads the 516 tasks from `FM-Agent/Codit-Bench` into `cases/`.
-To use a specific dataset version, add `--revision COMMIT_OR_TAG`.
-When switching dataset versions, use a new cases directory to keep each run's
-inputs and results together. Downloads reject conflicting inputs or local cases
-absent from the selected dataset.
+Downloads reject conflicting inputs or local cases absent from the dataset.
 
 ### 3. Configure your model
 
