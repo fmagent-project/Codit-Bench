@@ -1,6 +1,6 @@
 # Codit-Bench — Can Large Language Models Find Bugs in Code Auditing?
 
-[Codit-Bench Website](https://fm-agent.ai/codit_bench) · [Dataset on Hugging Face](https://huggingface.co/datasets/FM-Agent/Codit-Bench)
+[Paper](https://arxiv.org/abs/2612.01110) · [Codit-Bench Website](https://fm-agent.ai/codit_bench) · [Dataset on Hugging Face](https://huggingface.co/datasets/FM-Agent/Codit-Bench)
 
 The Code Audit Benchmark (Codit-Bench) contains **516 tasks** that evaluate whether
 LLMs can find unknown bugs through static code auditing.
@@ -100,3 +100,17 @@ uv run python pack_results.py cases --output-dir run1 --output result.jsonl
 Submit `result.jsonl` for scoring. Each row contains `repo`, `bug_issue`, and
 `result`. The script prints the number of reports it packed. Check for 516 reports
 for a full run, including tasks for which the model reported no bugs.
+
+## Citation
+
+```bibtex
+@misc{feng2026coditbenchlargelanguage,
+      title={Codit-Bench - Can Large Language Models Find Bugs in Code Auditing?},
+      author={Yuesong Feng and Zheng Zhang and Haoran Ding and Zhaoguo Wang},
+      year={2026},
+      eprint={2612.01110},
+      archivePrefix={arXiv},
+      primaryClass={cs.SE},
+      url={https://arxiv.org/abs/2612.01110},
+}
+```
