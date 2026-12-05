@@ -1,5 +1,7 @@
 # Codit-Bench — Can Large Language Models Find Bugs in Code Auditing?
 
+[简体中文](README.zh-CN.md)
+
 [Paper](https://arxiv.org/abs/2612.01110) · [Codit-Bench Website](https://fm-agent.ai/codit_bench) · [Dataset on Hugging Face](https://huggingface.co/datasets/FM-Agent/Codit-Bench)
 
 The Code Audit Benchmark (Codit-Bench) contains **516 tasks** that evaluate whether
@@ -7,19 +9,17 @@ LLMs can find unknown bugs through static code auditing.
 
 ## Task and evaluation
 
-<img align="right" width="32%" src="assets/task-example.png" alt="Task example from Fig. 1 showing the code snapshot, scoped call graph, behavioral specification, and hidden ground truth.">
+![Task example from Figure 1 showing the code snapshot, scoped call graph, behavioral specification, ground truth, and evaluation](assets/task-example.png)
 
 Each task provides a buggy code snapshot, a bounded function-level call graph,
 and a behavioral specification that describes expected behavior and supplies
 relevant domain knowledge. Each task targets one bug, and its ground truth is
 held out for scoring.
 
-This repository runs the benchmark with a modified mini-swe-agent and packages
-predictions for scoring.
-
-All models use the same prompts, tools, output format, and 50-step budget. The
-model reads every function in the call graph and may inspect surrounding code
-for context. The protocol permits read-only file inspection and code search, and
+This repository runs the benchmark with mini-swe-agent and packages
+predictions for scoring. All models use the same prompts, tools, output format, and 50-step budget. 
+The model reads functions in the call graph and may inspect surrounding code for context. 
+The protocol permits file inspection and code search, and
 prohibits executing code or tests, modifying source, accessing the network or Git
 history, and consulting the target issue or fix.
 
